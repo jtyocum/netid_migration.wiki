@@ -1,0 +1,206 @@
+This is an evolving document. It's purpose is to outline the steps involved in the NETID migration, general status on each, etc. For steps that are complicated, they should be separated into a separate linked document.
+
+# Current Environment and Objectives #
+
+## Current Environment ##
+
+* Active Directory (running on Samba 4)
+    * Centralized Windows policies using Group Policy
+    * Usernames match UW NetIDs
+    * Single directory serving Windows, Linux, OmniOS, and macOS systems
+* Centralized Storage
+    * Combination of OmniOS and CentOS systems with ZFS
+    * Storage is exposed using NFS and SMB
+    * NFS access is restricted to select servers
+* Centralized Printing
+    * Most department printers are accessed via printer server using either IPP or SMB
+    * Large MFPs have print accounting (printing is charged to a budget) using Papercut
+* Web Apps
+    * Most web apps don't have authentication, or have internal auth
+    * Almost all of our Drupal instances use Shibboleth, and local LDAP for groups
+    * RT imports user information via LDAP
+* Brain
+    * Uses internal authorization system
+    * Leverages UW Kerberos / NETID for authentication
+* Remote Desktop Services
+    * Single RD Gateway, with AD Group based restrictions (both CAP and RAP)
+    * RD Session Hosts, mix of 2012R2, 2016, and 2019 (some shared, some workgroup specific)
+    * Limited RD access to select workstations for specialized software
+* Endpoint systems
+    * macOS
+    * Windows 10 (mostly), with handful of 7 systems (primarily lab systems)
+* Machine Names
+    * Most machines are already named according to NETID rules
+
+**NOTE:** DEOHS already has an existing delegated OU, with multiple systems joined to it. So, some steps / processes aren't included, as they are already done.
+
+## Objectives ##
+
+* Full AD Integration
+    * Utilizing LDI would introduce additional administrative burden, that isn't necessary in our case
+    * Prefer to use Samba / Winbind where possible, reducing the number of pieces that need configuration
+    * This approach does mean, that shell, UID / GID, etc. must be set using Winbind template
+* Overall reduction in administrative technical debt, e.g. reducing the need for user, group, etc. management scripts
+* Ability to support Kerberos for SSH, etc
+* Ability to leverage Duo for remotely accessible systems
+* Utilize UW Groups to manage system, and data access. Empowering managers / PIs to directly manage their security groups.
+* Lay a foundation for utilizing UW-IT shared services, like file storage
+
+# Domain Migration #
+
+## Migration Sequence ##
+
+General overview of the steps we'll follow to switch from our local domain to NETID.
+
+1. Request Delegated OU (DEOHS)
+2. Create OU Structure
+3. Create Groups
+4. Assign admins to their respective groups, e.g. workstation admin accounts to workstations
+5. Export / Import Group Policies (adjust SIDs, etc where needed)
+6. Pre-create Machine Accounts (using machine naming scheme, and place in appropriate OU)
+7. Assign machine accounts to their respective groups (mostly for RD access)
+8. Begin syncing group memberships from local domain to NETID
+9. Prepare UID / GID translation table (to update permissions on Linux servers)
+
+More to come....
+
+* Push policy update to prevent systems from sleeping
+* Power on all endpoint systems
+* Use PS Remote to reconfigure endpoints in batches
+
+## Misc / Prep ##
+
+### Misc ###
+
+Links / References that don't fit within a specific category.
+
+* Delegated OU, https://itconnect.uw.edu/wares/msinf/ous/
+* Migration Template (generic), https://itconnect.uw.edu/wares/msinf/ous/migration/
+
+### Prep ###
+
+* Request OU Assignment (DEOHS)
+* Request workstation and server admin NETIDs
+
+## Operating Systems ##
+
+### Windows ###
+
+* User Profile Migration
+    * USMT? https://docs.microsoft.com/en-us/windows/deployment/usmt/usmt-overview
+    * ForensiT User Profile Wizard? https://www.forensit.com/domain-migration.html
+* Join / Unjoin from Domain
+    * PowerShell example, http://jeffwouters.nl/index.php/2012/09/join-or-unjoin-a-computer-to-a-domain-through-powershell/
+* Group Policy
+    * GPO's that reference group names will need to be updated to reflect the new names
+* Specialized Machine Groups or Attributes
+    * How to handle RD license servers?
+
+### Linux ###
+
+* Samba / Winbind
+    * Deb9 notes (includes SSH and NFS), https://bitbucket.org/uwehit/internal/wiki/Linux_on_NETID
+    * Ansible inspiration can be taken from, https://github.com/jtyocum/netid_rstudio_server
+* Shared Project Folders
+    * Update paths to reflect new group names
+    * Update permissions scripts to reflect new names, and run them to apply changes
+* Home Directories
+    * Flatten the home directory path structure. Reduce it to home/NETID.
+    * Flat structure solves the pain point of users changing roles or having multiple roles
+    * Flat structure also means we don't need to store the path in AD (which we can't)
+
+### macOS ###
+
+* Active Directory integration
+    * Pre-create NETID computer account
+    * General info, https://support.apple.com/guide/deployment-reference-macos/integrating-macos-with-active-directory-iorbeda89d1d/web
+    * Joining via GUI, https://4sysops.com/archives/how-to-join-a-mac-os-x-computer-to-active-directory/
+    * Join / Unjoin, https://wiki.afp548.com/index.php/Add_or_Remove_Mac_from_Active_Directory
+
+
+### OmniOS ###
+
+Current plan is to retire our use of OmniOS before, or as part of the migration.
+
+## Applications / Systems / Services ##
+
+### Systems Monitoring ###
+
+* Wazuh
+    * No changes needed
+* GLPI / Fusion
+    * No changes needed on agent side
+    * WebUI may need some changes regarding access controls
+* Sophos
+    * No changes needed
+* Windows Update Compliance
+    * No changes needed
+
+### Patch / Update Management ###
+
+* PDQ
+    * New deployment user required
+    * Ideally we'd add PDQ Inventory, and switch to LAPS
+    * LAPS, https://itconnect.uw.edu/wares/msinf/ous/laps/
+* Munki
+    * No change should be needed
+* Windows Update for Business
+    * No change needed, other than bringing over the GPO
+
+### Groups / OU Structure / Naming ###
+
+* Groups need to ported over to UW Groups
+    * Group names should fit UW-IT defined heirarchy
+    * Need to automate a one-way sync from local directory into NETID
+* OU Structure
+    * Structure should match local directory, simply placed under our NETID branch
+* Group Policy
+    * Export / import using GPO Management
+    * Policy names adjusted to fit delegated OU, e.g. prefix with DEOHS
+* Machine Names
+    * Most systems already have names that meet NETID requirements
+    * DEOHS naming scheme, https://bitbucket.org/uwehit/internal/wiki/Computer_naming_scheme
+
+### Web Apps ###
+
+* Apache / Shibboleth Access Controls
+    * Portal, etc. use mod_ldap to limit access by group at the web server level
+    * Group membership can be passed via UW Groups, https://wiki.cac.washington.edu/pages/viewpage.action?pageId=53160691
+* Drupal
+    * UW Auth supports UW Groups natively, https://github.com/deohs/uwauth
+* Request Tracker
+    * Utilizes Shibboleth for authentication
+    * User information (name, room, etc.) are imported from LDAP
+    * LDAP filtering is supported, https://docs.bestpractical.com/rt/4.4.4/RT/LDAPImport.html
+* Shiny / ShinyProxy
+    * Currently none of our apps utilize authentication
+* FileMaker Server
+    * Utilizes internal authentication
+* phpIPAM
+    * Utilizes internal authentication / authorization
+    * Uses Shibboleth to get the user ID
+
+### Printing ###
+
+* See Linux for general system integration
+* Papercut supports Active Directory, and can limit scope to an OU or Group
+
+### Brain (Linux Cluster) ###
+
+* Already uses NETID for authentication
+* Needs integration for authorization
+* Needs account management automation
+
+### MSSQL (TERIS) ###
+
+* Database uses AD groups for access control
+* Database will need group and permissions updates to reflect new names
+
+### Future Plans ###
+
+These are items that aren't part of the actual migration, but stuff we'll want to implement in the near future afterward.
+
+* 2FA for Remote Desktop, https://duo.com/docs/rdgateway
+* UW Groups dependencies, e.g. require someone to be staff, student, etc to have membership
+* Join / Hybrid Join for off campus systems (both laptops and desktops)
+* Bitlocker on all Windows endpoints (store recovery in AD)
