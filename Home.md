@@ -99,7 +99,7 @@ Links / References that don't fit within a specific category.
 ### Linux ###
 
 * Samba / Winbind
-    * Deb9 notes (includes SSH and NFS), https://bitbucket.org/uwehit/internal/wiki/Linux_on_NETID
+    * Deb9 notes (includes SSH and NFS), https://github.com/jtyocum/netid_migration/wiki/Linux
     * Ansible inspiration can be taken from, https://github.com/jtyocum/netid_rstudio_server
 * Shared Project Folders
     * Update paths to reflect new group names
@@ -159,7 +159,7 @@ Current plan is to retire our use of OmniOS before, or as part of the migration.
     * Policy names adjusted to fit delegated OU, e.g. prefix with DEOHS
 * Machine Names
     * Most systems already have names that meet NETID requirements
-    * DEOHS naming scheme, https://bitbucket.org/uwehit/internal/wiki/Computer_naming_scheme
+    * DEOHS naming scheme, https://github.com/jtyocum/netid_migration/wiki/Computer-Naming-Scheme
 
 ### Web Apps ###
 
