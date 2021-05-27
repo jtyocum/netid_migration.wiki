@@ -113,7 +113,7 @@ Links / References that don't fit within a specific category.
 
 * Active Directory integration
     * Pre-create NETID computer account
-    * General info, https://support.apple.com/guide/deployment-reference-macos/integrating-macos-with-active-directory-iorbeda89d1d/web
+    * General info, https://support.apple.com/guide/deployment-reference-macos/integrating-macos-with-active-directory-iorbeda89d1d/web, https://www.reddit.com/r/macsysadmin/comments/505hfi/remove_mac_from_active_directory/
     * Joining via GUI, https://4sysops.com/archives/how-to-join-a-mac-os-x-computer-to-active-directory/
     * Join / Unjoin, https://wiki.afp548.com/index.php/Add_or_Remove_Mac_from_Active_Directory
     * Unjoin (CLI), https://apple.stackexchange.com/questions/268957/how-do-i-unbind-a-mac-from-the-ad-using-the-command-line
