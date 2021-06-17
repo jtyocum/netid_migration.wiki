@@ -91,6 +91,7 @@ Links / References that don't fit within a specific category.
     * ForensiT User Profile Wizard? https://www.forensit.com/domain-migration.html
 * Join / Unjoin from Domain
     * PowerShell example, http://jeffwouters.nl/index.php/2012/09/join-or-unjoin-a-computer-to-a-domain-through-powershell/
+    * PowerShell Add-Computer, https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/add-computer?view=powershell-5.1
 * Group Policy
     * GPO's that reference group names will need to be updated to reflect the new names
 * Specialized Machine Groups or Attributes
