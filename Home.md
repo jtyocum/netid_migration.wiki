@@ -54,12 +54,12 @@ General overview of the steps we'll follow to switch from our local domain to NE
 
 1. Request Delegated OU (DEOHS)
 2. Create OU Structure
-3. Create Groups
+3. Create Groups, https://github.com/jtyocum/uw_groups_create_group
 4. Assign admins to their respective groups, e.g. workstation admin accounts to workstations
 5. Export / Import Group Policies (adjust SIDs, etc where needed)
 6. Pre-create Machine Accounts (using machine naming scheme, and place in appropriate OU)
 7. Assign machine accounts to their respective groups (mostly for RD access)
-8. Begin syncing group memberships from local domain to NETID
+8. Begin syncing group memberships from local domain to NETID, https://github.com/jtyocum/uw_groups_domain_sync
 9. Prepare UID / GID translation table (to update permissions on Linux servers)
 
 More to come....
