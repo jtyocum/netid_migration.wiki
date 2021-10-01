@@ -206,3 +206,4 @@ These are items that aren't part of the actual migration, but stuff we'll want t
 * UW Groups dependencies, e.g. require someone to be staff, student, etc to have membership
 * Join / Hybrid Join for off campus systems (both laptops and desktops)
 * Bitlocker on all Windows endpoints (store recovery in AD)
+* Decouple access to web apps from computer access
