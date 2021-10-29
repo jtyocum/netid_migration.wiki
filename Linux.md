@@ -147,6 +147,13 @@ systemctl stop sssd
 mv /etc/sssd/sssd.conf /root/DEOHS/
 systemctl start sssd
 ```
+
+Required Packages (should already be installed on existing file server):
+
+```
+dnf install samba samba-winbind
+```
+
 Update nsswitch:
 
 ```
