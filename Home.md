@@ -82,7 +82,7 @@ This process integrates our 4545 and NETID migrations.
 17. Move evacuated VM host to 4545
 	- reprovision system with HyperV (if necessary)
 18. Move deohs-pshfs01 from Roo to 4545 (it'll become new primary storage system)
-19. Fix Windows desktop names
+19. Fix Windows desktop names, https://github.com/jtyocum/netid_migration/blob/main/Rename_Windows_to_NETID_Compliant_Name.ps1
 	- review systems in GLPI
 	- add second A record for each incorrectly named host, with the corrected name
 	- ensure incorrectly named systems are online
@@ -108,7 +108,7 @@ This process integrates our 4545 and NETID migrations.
 	- move RD enabled desktops into correct OU
 	- move lab instrument desktops into correct OU
 	- move OEHOP desktops into correct OU
-29. Join Windows desktops to NETID
+29. Join Windows desktops to NETID, https://github.com/jtyocum/netid_migration/blob/main/Migrate_Windows_to_NETID_v2.ps1
 	- ensure desktop systems are powered on, and on the network
 	- from integrity, run NETID join script
 30. Fix macOS desktop names
