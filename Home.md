@@ -60,64 +60,66 @@ This process integrates our 4545 and NETID migrations.
 6. Begin syncing group memberships from local domain to NETID, https://github.com/jtyocum/uw_groups_domain_sync
 7. Push policy update to prevent systems from sleeping
 8. Inventory systems to be migrated from Roo to 4545
-	- determine which systems are most critical (NFS consumers)
-		- mesa3
-		- plasmid
-		- vector (will be replaced)
+    - determine which systems are most critical (NFS consumers)
+        - mesa3
+        - plasmid
+        - vector (will be replaced)
 9. Setup network ports for systems
-	- test ports prior to move
+    - test ports prior to move
 10. Request Duo integration for RD
 11. Identify which systems (VMs) should be rebuilt
-	- General Purpose RDSH hosts (deohs-pshrdsh01, deohs-pshrdsh02, consolidate in snow)
-	- vector
+    - General Purpose RDSH hosts (deohs-pshrdsh01, deohs-pshrdsh02, consolidate in snow)
+    - vector
 12. Identify which systems (VMs) can be moved prior to main migration
-	- web servers (osha, www, portal, rt, invent)
+    - web servers (osha, www, portal, rt, invent)
 13. Request Duo integration for SSH
 14. Build replacement VMs
-	- General Purpose RDSH hosts (deohs-pshrdsh01, deohs-pshrdsh02, consolidate in snow)
-	- vector
+    - General Purpose RDSH hosts (deohs-pshrdsh01, deohs-pshrdsh02, consolidate in snow)
+    - vector
 15. Migrate VMs that aren't dependent on NFS
-	- web servers (osha, www, portal, rt, invent)
+    - web servers (osha, www, portal, rt, invent)
 16. Evacuate a VM host at Roo
 17. Move evacuated VM host to 4545
-	- reprovision system with HyperV (if necessary)
+    - reprovision system with HyperV (if necessary)
 18. Move deohs-pshfs01 from Roo to 4545 (it'll become new primary storage system)
 19. Fix Windows desktop names, https://github.com/jtyocum/netid_migration/blob/main/Rename_Windows_to_NETID_Compliant_Name.ps1
-	- review systems in GLPI
-	- add second A record for each incorrectly named host, with the corrected name
-	- ensure incorrectly named systems are online
-	- from integrity, run computer rename script
+    - review systems in GLPI
+    - add second A record for each incorrectly named host, with the corrected name
+    - ensure incorrectly named systems are online
+    - from integrity, run computer rename script
 20. Precreate domain accounts for Windows servers (under appropriate OU)
 21. Precreate domain accounts for Linux servers (under appropriate OU)
 22. Final sync groups from DEOHS to NETID
 23. Final sync group membership from DEOHS to NETID
 24. Prepare UID / GID translation table (to update permissions on Linux servers)
 25. Storage system swap (consolidating med and pacific onto fs01)
-	- perform final sync from pacific
-	- perform final sync from med
-	- join fs01 to NETID
-	- update home directory paths to eliminate primary group from paths
-	- update ownership on project folders to reflect NETID group naming
-	- update ownership on home directories
-	- update SIDs in Windows profiles
-	- enable NFS exports
-	- enable SMB shares
+    - perform final sync from pacific
+    - perform final sync from med
+    - join fs01 to NETID
+    - update home directory paths to eliminate primary group from paths
+    - update ownership on project folders to reflect NETID group naming
+    - update ownership on home directories
+    - update SIDs in Windows profiles
+    - enable NFS exports
+    - enable SMB shares
 26. Join Windows servers to NETID
-27. Join Linux servers to NETID
+27. Join Linux servers to NETID, https://github.com/jtyocum/netid_migration/wiki/Linux
 28. Precreate domain accounts for desktops
-	- move RD enabled desktops into correct OU
-	- move lab instrument desktops into correct OU
-	- move OEHOP desktops into correct OU
+    - move RD enabled desktops into correct OU
+    - move lab instrument desktops into correct OU
+    - move OEHOP desktops into correct OU
 29. Join Windows desktops to NETID, https://github.com/jtyocum/netid_migration/blob/main/Migrate_Windows_to_NETID_v2.ps1
-	- ensure desktop systems are powered on, and on the network
-	- from integrity, run NETID join script
+    - ensure desktop systems are powered on, and on the network
+    - from integrity, run NETID join script
 30. Fix macOS desktop names
-	- review systems in GLPI
-	- add second A record for each incorrectly named host, with the corrected name
+    - review systems in GLPI
+    - add second A record for each incorrectly named host, with the corrected name
 31. Join macOS desktops to NETID
-	- ensure desktop systems are powered on, and on the network
-	- from integrity, run NETID join script
+    - ensure desktop systems are powered on, and on the network
+    - from integrity, run NETID join script
 32. Verify desktop SPNs are correct, fix if necessary
+    - SPNs should be MACHINE.clients.uw.edu
+
 
 ## Misc / Prep ##
 
