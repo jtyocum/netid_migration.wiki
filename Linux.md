@@ -131,3 +131,74 @@ Restart SSH:
 ```
 sudo service ssh restart
 ```
+
+# CentOS 8
+
+NOTE: This is for a file storage system, where users don't login via SSH (or any other PAM controlled service).
+
+Config Backups:
+```
+mkdir -p /root/DEOHS/
+```
+
+Disable sssd:
+```
+systemctl stop sssd
+mv /etc/sssd/sssd.conf /root/DEOHS/
+systemctl start sssd
+```
+Update nsswitch:
+
+```
+authselect select winbind --force
+```
+
+Stop Samba and Winbind:
+```
+systemctl smb stop
+systemctl winbind stop
+```
+
+Modify smb.conf:
+```
+cp /etc/samba/smb.conf /root/DEOHS/
+```
+
+Replace global section
+
+```
+[global]
+
+  workgroup = NETID
+  security = ADS
+  realm = NETID.WASHINGTON.EDU
+  netbios name = DEOHS-XXX
+
+  kerberos method = secrets and keytab
+  winbind refresh tickets = yes
+  
+  idmap config *:backend = tdb
+  idmap config *:range = 20000-29999
+  idmap config NETID:backend = rid
+  idmap config NETID:range = 100000-9999999
+
+  winbind scan trusted domains = no
+  winbind use default domain = yes
+  winbind nss info = template
+  template shell = /bin/bash
+  template homedir = /home/%D/%U
+
+  server min protocol = SMB2
+  client min protocol = SMB2
+```
+
+Join NETID:
+```
+net ads join -U NETID\\blah --no-dns-updates dnshostname=FQDN
+```
+
+Start Winbind and Samba:
+```
+systemctl start winbind
+systemctl start smb
+```
