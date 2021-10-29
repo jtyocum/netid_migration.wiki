@@ -46,7 +46,7 @@ Add winbind to /etc/nsswitch.conf {passwd, group, shadow}
 Join the domain:
 
 ```
-net ads join "createcomputer=Delegated/deohs" -U netid\\sadm_jtyocum -d1
+net ads join -U NETID\\blah --no-dns-updates dnshostname=FQDN
 ```
 
 Check for keytab file at /etc/krb5.keytab, if missing, request one:
