@@ -68,6 +68,64 @@ More to come....
 * Power on all endpoint systems
 * Use PS Remote to reconfigure endpoints in batches
 
+- inventory systems to be migrated from Roo to 4545
+	- determine which systems are most critical (NFS consumers)
+		- mesa3
+		- plasmid
+		- vector (will be replaced)
+- setup network ports for systems
+	- test ports prior to move
+- identify which systems (VMs) should be rebuilt
+	- General Purpose RDSH hosts (deohs-pshrdsh01, deohs-pshrdsh02, consolidate in snow)
+	- vector
+- identify which systems (VMs) can be moved prior to main migration
+	- web servers (osha, www, portal, rt, invent)
+- request Duo integration for SSH
+- build replacement VMs
+	- General Purpose RDSH hosts (deohs-pshrdsh01, deohs-pshrdsh02, consolidate in snow)
+	- vector
+- migrate VMs that aren't dependent on NFS
+	- web servers (osha, www, portal, rt, invent)
+- evacuate a VM host at Roo
+- move evacuated VM host to 4545
+	- reprovision system with HyperV (if necessary)
+- move deohs-pshfs01 from Roo to 4545 (it'll become new primary storage system)
+- fix Windows desktop names
+	- review systems in GLPI
+	- add second A record for each incorrectly named host, with the corrected name
+	- ensure incorrectly named systems are online
+	- from integrity, run computer rename script
+- precreate domain accounts for Windows servers (under appropriate OU)
+- precreate domain accounts for Linux servers (under appropriate OU)
+- sync groups from DEOHS to NETID
+- sync group membership from DEOHS to NETID
+- storage system swap (consolidating med and pacific onto fs01)
+	- perform final sync from pacific
+	- perform final sync from med
+	- join fs01 to NETID
+	- update home directory paths to eliminate primary group from paths
+	- update ownership on project folders to reflect NETID group naming
+	- update ownership on home directories
+	- update SIDs in Windows profiles
+	- enable NFS exports
+	- enable SMB shares
+- join Windows servers to NETID
+- join Linux servers to NETID
+- precreate domain accounts for desktops
+	- move RD enabled desktops into correct OU
+	- move lab instrument desktops into correct OU
+	- move OEHOP desktops into correct OU
+- join Windows desktops to NETID
+	- ensure desktop systems are powered on, and on the network
+	- from integrity, run NETID join script
+- fix macOS desktop names
+	- review systems in GLPI
+	- add second A record for each incorrectly named host, with the corrected name
+- join macOS desktops to NETID
+	- ensure desktop systems are powered on, and on the network
+	- from integrity, run NETID join script
+- verify desktop SPNs are correct, fix if necessary
+
 ## Misc / Prep ##
 
 ### Misc ###
