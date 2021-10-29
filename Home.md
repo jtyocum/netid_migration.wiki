@@ -202,7 +202,7 @@ Current plan is to retire our use of OmniOS before, or as part of the migration.
 
 These are items that aren't part of the actual migration, but stuff we'll want to implement in the near future afterward.
 
-* 2FA for Remote Desktop, https://duo.com/docs/rdgateway
+* **DONE** 2FA for Remote Desktop, https://duo.com/docs/rdgateway
 * UW Groups dependencies, e.g. require someone to be staff, student, etc to have membership
 * Join / Hybrid Join for off campus systems (both laptops and desktops)
 * Bitlocker on all Windows endpoints (store recovery in AD)
