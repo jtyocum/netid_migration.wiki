@@ -57,6 +57,15 @@ sudo pkill -9 winbind
 sudo service winbind restart
 ```
 
+Replace Kerberos config at /etc/krb5.conf:
+
+```
+[libdefaults]
+        default_realm = NETID.WASHINGTON.EDU
+        dns_lookup_realm = false
+        dns_lookup_kdc = true
+```
+
 ## PAM ##
 
 PAM performs user authentication, it's required for SSH, X2Go, Xrdp, etc.
@@ -162,8 +171,8 @@ authselect select winbind --force
 
 Stop Samba and Winbind:
 ```
-systemctl smb stop
-systemctl winbind stop
+systemctl stop smb
+systemctl stop winbind
 ```
 
 Modify smb.conf:
